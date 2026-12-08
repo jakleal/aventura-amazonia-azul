@@ -1,0 +1,189 @@
+:root {
+  --navy: #063b63;
+  --navy-deep: #062d4d;
+  --ocean: #087eaa;
+  --aqua: #20c5d3;
+  --gold: #ffdf26;
+  --white: #ffffff;
+  --text: #eaf7ff;
+}
+
+* { box-sizing: border-box; }
+
+html { min-height: 100%; background: var(--navy-deep); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 16px;
+  color: var(--text);
+  background: radial-gradient(circle at 50% 0%, #087eaa 0%, var(--navy) 58%, var(--navy-deep) 100%);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+  width: min(100%, 1281px);
+  margin: 0 auto;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 4px 2px 12px;
+  color: #dff8ff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .11em;
+}
+
+.hint {
+  color: #b8eaf2;
+  font-weight: 400;
+  letter-spacing: .02em;
+}
+
+.stage-wrap { width: 100%; }
+
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1281 / 720;
+  overflow: hidden;
+  background: #173f66;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .32);
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 4px;
+}
+
+#slide-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hitbox {
+  position: absolute;
+  display: block;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: rgba(255,255,255,0);
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgba(255,255,255,.15);
+}
+
+.hitbox:focus-visible {
+  outline: 4px solid var(--gold);
+  outline-offset: 2px;
+  background: rgba(255, 223, 38, .13);
+}
+
+/* Áreas clicáveis alinhadas às três alternativas dos slides de pergunta. */
+.answer-hitbox {
+  left: 54.8%;
+  width: 43.0%;
+  height: 15.6%;
+}
+.answer-a { top: 28.2%; }
+.answer-b { top: 49.6%; }
+.answer-c { top: 71.9%; }
+
+/* Área clicável sobre o botão “Iniciar a aventura” do primeiro slide. */
+.start-hitbox {
+  left: 38.7%;
+  top: 61.0%;
+  width: 22.2%;
+  height: 11.0%;
+  border-radius: 10px;
+}
+
+.interaction {
+  min-height: 82px;
+  padding: 13px 4px 4px;
+  text-align: center;
+}
+
+.status {
+  min-height: 20px;
+  margin: 0 0 10px;
+  color: #d9f4ff;
+  font-size: 14px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.action-button {
+  min-height: 46px;
+  padding: 11px 22px;
+  border: 1px solid rgba(255,255,255,.35);
+  border-radius: 999px;
+  color: #063b63;
+  background: #d8f4ff;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,.18);
+  touch-action: manipulation;
+}
+
+.action-button.primary {
+  color: #063b63;
+  background: #ffdf26;
+  border-color: #ffe96a;
+}
+
+.action-button:hover { filter: brightness(1.04); transform: translateY(-1px); }
+.action-button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+.footer {
+  padding: 10px 0 2px;
+  color: #b9e7f3;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  body { padding: 8px; }
+  .topbar { font-size: 10px; padding-bottom: 8px; }
+  .hint { display: none; }
+  .stage { border-radius: 2px; }
+  .interaction { min-height: 74px; padding-top: 9px; }
+  .status { font-size: 12px; margin-bottom: 7px; }
+  .action-button { min-height: 42px; padding: 9px 16px; font-size: 14px; }
+  .answer-hitbox { border-radius: 7px; }
+}
+
+@media (orientation: portrait) and (max-width: 900px) {
+  .status::after {
+    content: " Para melhor visualização, gire o tablet ou celular na horizontal.";
+    color: #b9e7f3;
+  }
+}
+
+@media print {
+  @page { size: landscape; margin: 0; }
+  html, body { width: 100%; height: 100%; margin: 0; padding: 0; background: #fff !important; }
+  .topbar, .interaction, .footer { display: none !important; }
+  .app, .stage-wrap, .stage { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .stage { aspect-ratio: 1281 / 720; }
+  #slide-image { width: 100%; height: 100%; object-fit: contain; }
+  .hotspots { display: none !important; }
+}

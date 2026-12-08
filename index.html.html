@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aventura na Amazônia Azul</title>
+
+  <link rel="stylesheet" href="./style.css">
+
+  <style>
+    .presentation {
+      position: relative;
+      width: 100%;
+      max-width: 1281px;
+      margin: 0 auto;
+    }
+
+    #slide-image {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    #hotspots {
+      position: absolute;
+      inset: 0;
+    }
+
+    .hitbox {
+      position: absolute;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .hitbox:focus-visible {
+      outline: 3px solid #ffd166;
+      background: #ffffff22;
+    }
+
+    .start-hitbox {
+      left: 25%;
+      top: 68%;
+      width: 50%;
+      height: 16%;
+    }
+
+    .answer-hitbox {
+      left: 12%;
+      width: 76%;
+      height: 14%;
+    }
+
+    .answer-a { top: 38%; }
+    .answer-b { top: 53%; }
+    .answer-c { top: 68%; }
+
+    #status {
+      text-align: center;
+      padding: 10px;
+    }
+
+    #controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 10px;
+    }
+
+    .action-button {
+      cursor: pointer;
+      padding: 10px 18px;
+      border-radius: 8px;
+    }
+
+    .image-error {
+      padding: 18px;
+      margin: 12px;
+      background: #fff3cd;
+      color: #664d03;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="app">
+
+    <div class="presentation">
+
+      <img
+        id="slide-image"
+        src="./assets/slides/slide-01.jpg"
+        alt="Aventura na Amazônia Azul — tela inicial"
+      >
+
+      <div id="hotspots"></div>
+
+    </div>
+
+    <p id="status" role="status">
+      Carregando a Aventura na Amazônia Azul...
+    </p>
+
+    <div id="controls"></div>
+
+  </main>
+
+  <script src="./script.js" defer></script>
+
+</body>
+</html>
